@@ -1,0 +1,50 @@
+name: Build Artifact Only
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - name: Source Code Download
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        submodules: recursive
+
+    - name: Download px_files branch
+      uses: actions/checkout@v4
+      with:
+        ref: px_files
+        path: px_files
+
+    - name: Prepare px_files for Canary Build
+      run: |
+        cp px_files/canary/module.prop MagiskModBase/module.prop
+        cp px_files/canary/MagiskModuleUpdate_Full.json MagiskModuleUpdate_Full.json || true
+        cp px_files/canary/MagiskModuleUpdate_Xposed.json MagiskModuleUpdate_Xposed.json || true
+        cp px_files/latestCanary.json latestCanary.json || true
+        cp px_files/CanaryChangelog.md CanaryChangelog.md || true
+
+    - name: JDK 21 Setup
+      uses: actions/setup-java@v5.2.0
+      with:
+        java-version: '21'
+        distribution: 'jetbrains'
+        cache: gradle
+
+    - name: Gradlew Permissions
+      run: chmod +x gradlew
+
+    - name: Gradle Build
+      run: ./gradlew buildCanary -Pchannel=canary
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v7.0.1
+      with:
+        name: PixelXpert-Next.zip
+        path: output
