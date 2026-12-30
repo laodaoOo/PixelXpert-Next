@@ -2,6 +2,9 @@ name: Build Artifact Only
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - 'ci/zh-cn-artifact'
 
 jobs:
   build:
