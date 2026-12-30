@@ -1,3 +1,6 @@
+**canary-550**  
+- stop forcing double-tap camera over stock wallet setting  
+  
 **canary-549**  
 - Fix QS tile label and secondary label size scaling  
 - Fix in-app language selection and add System default option  
