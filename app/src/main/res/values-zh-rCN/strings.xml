@@ -2,8 +2,8 @@
 <resources>
     <!--General strings-->
     <string name="app_themed_icon_title">其他主题图标</string>
-    <string name="google_settings_design_title">Use Google settings design</string>
-    <string name="google_settings_design_summary">Rounded search bar and colourful icons</string>
+    <string name="google_settings_design_title">使用 Google 设置风格</string>
+    <string name="google_settings_design_summary">圆角搜索栏和彩色图标</string>
     <string name="xposed_desc">自定义 Google Pixel 设备</string>
     <string name="volume_tile_title">媒体音量</string>
     <string name="caffeine_tile_title">Caffeine</string>
